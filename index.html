@@ -241,7 +241,7 @@
                     return response.json();
                 })
                 .then(function (data) {
-                    var rawCount = parseInt(String(data.count).replace(/,/g, ''), 10);
+                    var rawCount = parseInt(String(data.count).replace(/[,\s]/g, ''), 10);
                     if (!Number.isFinite(rawCount)) throw new Error('Invalid counter value');
                     numberEl.textContent = String(rawCount + 1200).padStart(6, '0');
                     suffixEl.textContent = 'visitor!';
